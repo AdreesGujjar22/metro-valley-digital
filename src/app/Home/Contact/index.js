@@ -12,7 +12,7 @@ export default function Contact() {
             style={{
               backgroundImage: `linear-gradient(rgba(10, 25, 47, 0.4), rgba(10, 25, 47, 0.6)), url(${ContactBg.src})`,
               backgroundSize: "cover",
-              backgroundPosition: "center center",
+              backgroundPosition: "right center",
             }}
           ></div>
           <div className="right-col">

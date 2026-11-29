@@ -1,6 +1,5 @@
 import Hero from "./Home/Hero";
 import About from "./Home/About";
-import GmbProfile from "./Home/GmbProfile";
 import Service from "./Home/Service";
 import Portfolio from "./Home/Portfolio";
 import Team from "./Home/Team";
@@ -10,19 +9,18 @@ import CallAction from "./Home/CallAction";
 import Funfact from "./Home/Funfact";
 import Blog from "./Home/Blog";
 import Contact from "./Home/Contact";
-import Client from "./Home/Client";
 import HomeFaq from "./Home/Faq";
 import { ServiceCatalogSchema, FaqSchema } from "@/components/SeoSchemas";
 
 export const metadata = {
-  title: { absolute: "Google Business Profile & SEO Agency in Vancouver, Canada" },
+  title: { absolute: "AI-Powered Digital Marketing Solutions For Business Growth In Canada, Canada" },
   description:
     "Metro Valley Digital optimizes Google Business Profiles and local SEO for Vancouver businesses, driving Google Map Pack rankings, calls, and 5-star reviews.",
   alternates: {
     canonical: "https://www.metrovalleydigital.com",
   },
   openGraph: {
-    title: "Google Business Profile & SEO Agency in Vancouver, Canada",
+    title: "AI-Powered Digital Marketing Solutions For Business Growth In Canada, Canada",
     description:
       "Metro Valley Digital optimizes Google Business Profiles and local SEO for Vancouver businesses, driving Google Map Pack rankings, calls, and 5-star reviews.",
     url: "https://www.metrovalleydigital.com",
@@ -40,7 +38,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Google Business Profile & SEO Agency in Vancouver, Canada",
+    title: "AI-Powered Digital Marketing Solutions For Business Growth In Canada, Canada",
     description:
       "Metro Valley Digital optimizes Google Business Profiles and local SEO for Vancouver businesses, driving Google Map Pack rankings, calls, and 5-star reviews.",
     images: ["https://www.metrovalleydigital.com/images/metro_agency_hero_1788191381646.jpg"],
@@ -54,7 +52,6 @@ export default function Home() {
       <FaqSchema />
       <Hero />
       <About />
-      <GmbProfile />
       <Service />
       <Portfolio />
       <Team />
@@ -65,7 +62,6 @@ export default function Home() {
       <Blog />
       <HomeFaq />
       <Contact />
-      <Client />
     </>
   );
 }

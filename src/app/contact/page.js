@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Contact from "../Home/Contact";
-import Client from "../Home/Client";
 import { BreadcrumbSchema, ContactPageSchema, ServiceAreaSchema } from "@/components/SeoSchemas";
 import { COMPANY_INFO } from "@/data/company";
 import { getServiceAreaByName, getAreaUrlSlug } from "@/data/serviceAreas";
@@ -167,7 +166,6 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <Client />
     </>
   );
 }

@@ -2,6 +2,7 @@ import Script from "next/script";
 import Header from "@/components/Header";
 import Newsletter from "@/components/Newsletter";
 import Footer from "@/components/Footer";
+import GmbProfile from "./Home/GmbProfile";
 import ScrollTop from "@/components/ScrollTop";
 import WhatsAppFloating from "@/components/WhatsAppFloating";
 import ColorLayout from "@/components/ColorLayout";
@@ -124,6 +125,7 @@ export default function RootLayout({ children }) {
               <Header />
               {children}
               <Newsletter />
+              <GmbProfile />
               <Footer />
               <ScrollTop />
               <WhatsAppFloating />

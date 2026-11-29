@@ -98,6 +98,7 @@ Version: 1.0.0
   box-shadow: none;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
+
 .header .header-inner-top {
   position: relative;
 }
@@ -155,6 +156,7 @@ Version: 1.0.0
   padding: 8px 0;
   text-decoration: none !important;
   transition: all 0.25s ease;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
 }
 .header.header-transparent .nav-menu > li > a:hover {
   color: var(--primary-color);
@@ -302,7 +304,7 @@ Version: 1.0.0
 }
 .mega-menu-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
 .mega-menu-col {
@@ -2981,6 +2983,7 @@ Version: 1.0.0
 ========================================*/
 .contact-area {
   padding: 110px 0px;
+  margin-bottom: 48px;
   background: #f7f7f7;
   position: relative;
   overflow: hidden;

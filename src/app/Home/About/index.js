@@ -45,13 +45,13 @@ export default function About() {
             >
               {/* <!-- About content --> */}
               <div className="about-content ps-lg-4">
-                <span className="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill fw-bold text-uppercase" style={{ letterSpacing: "1px", fontSize: "12px" }}>
+                <span className="badge bg-primary-subtle px-3 py-2 rounded-pill fw-bold text-uppercase" style={{ letterSpacing: "1px", fontSize: "12px", color: "#a7f3d0" }}>
                   About Metro Valley Digital
                 </span>
                 <h2 className="mt-3 mb-3" style={{ fontSize: "34px", fontWeight: "800", lineHeight: "1.25" }}>
                   Vancouver&apos;s Leading <b>Growth Engine & Software House</b>
                 </h2>
-                <p style={{ color: "#475569", fontSize: "16px", lineHeight: "1.7" }}>
+                <p style={{ color: "#e2e8f0", fontSize: "16px", lineHeight: "1.7" }}>
                   Metro Valley Digital provides high-level commercial growth strategy and elite engineering based in Vancouver, BC, Canada. We specialize in turning local search queries and paid traffic into predictable, high-value client acquisitions.
                 </p>
                 <div className="feature mt-4">
@@ -62,7 +62,7 @@ export default function About() {
                     </div>
                     <div className="feature-content">
                       <h3 style={{ fontSize: "18px", fontWeight: "700", marginBottom: "4px" }}>Local SEO & Google Maps Dominance</h3>
-                      <p style={{ color: "#64748b", fontSize: "14px", margin: 0 }}>
+                      <p style={{ color: "#cbd5e1", fontSize: "14px", margin: 0 }}>
                         Geo-targeted local signals, Google Business Profile velocity, citation networks, and on-page authority to capture high-intent inbound searchers.
                       </p>
                     </div>
@@ -74,7 +74,7 @@ export default function About() {
                     </div>
                     <div className="feature-content">
                       <h3 style={{ fontSize: "18px", fontWeight: "700", marginBottom: "4px" }}>High-ROAS Multi-Channel Paid Ads</h3>
-                      <p style={{ color: "#64748b", fontSize: "14px", margin: 0 }}>
+                      <p style={{ color: "#cbd5e1", fontSize: "14px", margin: 0 }}>
                         Performance funnels across Meta, TikTok, and Google Ads backed by deep conversion rate optimization and rigorous creative iteration.
                       </p>
                     </div>
@@ -86,7 +86,7 @@ export default function About() {
                     </div>
                     <div className="feature-content">
                       <h3 style={{ fontSize: "18px", fontWeight: "700", marginBottom: "4px" }}>Next.js Engineering & AI Chatbots</h3>
-                      <p style={{ color: "#64748b", fontSize: "14px", margin: 0 }}>
+                      <p style={{ color: "#cbd5e1", fontSize: "14px", margin: 0 }}>
                         Bespoke web applications, cross-platform mobile apps, and automated AI chat agents connected directly to your CRM.
                       </p>
                     </div>
@@ -96,7 +96,7 @@ export default function About() {
                   <Link href="/about-us" className="theme-btn me-3">
                     Learn More About Our Team
                   </Link>
-                  <Link href="/contact" className="btn btn-outline-secondary px-4 py-2" style={{ borderRadius: "6px", fontWeight: "600", height: "48px", display: "inline-flex", alignItems: "center" }}>
+                  <Link href="/contact" className="btn btn-outline-light px-4 py-2" style={{ borderRadius: "6px", fontWeight: "600", height: "48px", display: "inline-flex", alignItems: "center" }}>
                     Get In Touch
                   </Link>
                 </div>
