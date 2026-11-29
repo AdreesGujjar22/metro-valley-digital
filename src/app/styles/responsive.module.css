@@ -403,6 +403,36 @@
   .hero-area .hero-content .button {
     margin-top: 30px;
   }
+  .hero-static-content {
+    padding-top: 96px !important;
+  }
+  .hero-static-content .hero-content h1 {
+    font-size: 23px !important;
+    line-height: 1.2 !important;
+  }
+  .hero-static-content .hero-content > p {
+    margin-top: 12px !important;
+    margin-bottom: 16px !important;
+    padding-right: 0 !important;
+    font-size: 14px !important;
+    line-height: 1.45 !important;
+  }
+  .hero-static-content .hero-content .button {
+    margin-top: 0 !important;
+    gap: 8px !important;
+  }
+  .hero-static-content .button .theme-btn {
+    padding: 10px 12px;
+    font-size: 12px !important;
+  }
+  .hero-static-content .button > .btn {
+    height: 40px !important;
+    padding: 8px 12px !important;
+    font-size: 12px !important;
+  }
+  .hero-static-content .video-main {
+    margin-left: 0 !important;
+  }
   .section-title h6::before {
     left: 50%;
     margin-left: -58px;

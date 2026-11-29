@@ -70,7 +70,7 @@ export default function Sliders() {
             inset: 0,
             display: "flex",
             alignItems: "flex-start",
-            paddingTop: "clamp(140px, 19vh, 170px)",
+            paddingTop: "clamp(100px, 19vh, 170px)",
             boxSizing: "border-box",
             zIndex: 2,
             pointerEvents: "none",
