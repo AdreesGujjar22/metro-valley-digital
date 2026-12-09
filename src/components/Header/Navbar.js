@@ -26,6 +26,7 @@ export default function Navbar() {
   const isServicesPage = pathname === "/service" || pathname.startsWith("/service/");
 
   const [isSticky, setIsSticky] = useState(false);
+  const [activeService, setActiveService] = useState(SERVICES_CATALOG[0]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -93,43 +94,55 @@ export default function Navbar() {
                                     <i className="fa fa-angle-down"></i>
                                   </Link>
 
-                                  {/* Desktop Services Mega Menu */}
+                                  {/* Desktop Services Mega Menu: image left, links right */}
                                   <div className="mega-menu">
-                                    <div className="mega-menu-top">
-                                      <span className="mega-menu-eyebrow">
-                                        Explore Our Services
-                                      </span>
-                                      <Link href="/service" className="mega-menu-viewall">
-                                        View All 12 Services
-                                        <i className="fa fa-long-arrow-right"></i>
-                                      </Link>
-                                    </div>
-                                    <div className="mega-menu-grid">
-                                      {SERVICE_MENU_GROUPS.map((group) => (
-                                        <div className="mega-menu-col" key={group.category}>
-                                          <div className="mega-menu-col-head">
-                                            <span className="mega-menu-badge">
-                                              <i className={group.items[0].icon} aria-hidden="true"></i>
-                                            </span>
+                                    <div className="mega-menu-inner">
+                                      <aside className="mega-menu-aside">
+                                        <h3 className="mega-menu-title">Our Services</h3>
+                                        <Link
+                                          href={activeService.url || `/service/${activeService.slug}`}
+                                          className="mega-menu-feature"
+                                        >
+                                          <span className="mega-menu-img">
+                                            <Image
+                                              key={activeService.slug}
+                                              src={activeService.image}
+                                              alt={activeService.shortTitle || activeService.title}
+                                              fill
+                                              sizes="240px"
+                                              style={{ objectFit: "cover" }}
+                                            />
+                                          </span>
+                                          <strong>{activeService.shortTitle || activeService.title}</strong>
+                                        </Link>
+                                        <Link href="/service" className="mega-menu-viewall">
+                                          View all {SERVICES_CATALOG.length} services
+                                          <i className="fa fa-long-arrow-right"></i>
+                                        </Link>
+                                      </aside>
+                                      <div className="mega-menu-grid">
+                                        {SERVICE_MENU_GROUPS.map((group) => (
+                                          <div className="mega-menu-col" key={group.category}>
                                             <h4>{group.category}</h4>
-                                          </div>
-                                          <ul className="mega-menu-list">
-                                            {group.items.map((item) => (
-                                              <li key={item.slug}>
-                                                <Link href={item.url || `/service/${item.slug}`}>
-                                                  <span>
-                                                    <i className={item.icon}></i>
+                                            <ul className="mega-menu-list">
+                                              {group.items.map((item) => (
+                                                <li key={item.slug}>
+                                                  <Link
+                                                    href={item.url || `/service/${item.slug}`}
+                                                    onMouseEnter={() => setActiveService(item)}
+                                                    onFocus={() => setActiveService(item)}
+                                                  >
                                                     {item.shortTitle || item.title}
-                                                  </span>
-                                                  <i className="fa fa-angle-right mega-menu-arrow"></i>
-                                                </Link>
-                                              </li>
+                                                    <i className="fa fa-angle-right mega-menu-arrow"></i>
+                                                  </Link>
+                                                </li>
                                             ))}
                                           </ul>
                                         </div>
                                       ))}
                                     </div>
                                   </div>
+                              </div>
                                 </li>
                                 <li>
                                   <Link
