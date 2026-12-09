@@ -11,8 +11,8 @@ export default function ParticleNetwork({
   color = "134, 239, 172", // light green (rgb) - matches theme --primary-color-light
   accent = "255, 255, 255",
   linkDistance = 130,
-  density = 9500, // px² per dot (higher = fewer dots)
-  maxDots = 90,
+  density = 4700, // px² per dot (higher = fewer dots)
+  maxDots = 180,
   speed = 0.35,
 }) {
   const canvasRef = useRef(null);

@@ -38,31 +38,37 @@ export default function PortfolioTab() {
                   <SinglePortfolio
                     image={PortfolioImg1}
                     title="Toronto HVAC & Home Services"
+                    href="/case-studies/vancouver-hvac-local-seo"
                     category="Local SEO, #1 on Google Maps (+340% Inbound Calls)"
                   />
                   <SinglePortfolio
                     image={PortfolioImg2}
                     title="Nordic Apparel E-Commerce"
+                    href="/case-studies/nordic-coast-apparel"
                     category="Paid Ads, Meta & TikTok (6.4x Average ROAS)"
                   />
                   <SinglePortfolio
                     image={PortfolioImg3}
                     title="Apex Dental Care Clinics"
+                    href="/case-studies/apex-dental-clinics"
                     category="Local SEO, AI Chatbot Booking Engine"
                   />
                   <SinglePortfolio
                     image={PortfolioImg4}
                     title="FinPulse Banking Portal"
+                    href="/case-studies/finpulse-banking-portal"
                     category="Next.js Full-Stack, High-Speed Performance"
                   />
                   <SinglePortfolio
                     image={PortfolioImg5}
                     title="Vanguard Legal Advocates"
+                    href="/case-studies/vanguard-legal-advocates"
                     category="Google Search Ads & Local SEO Dominance"
                   />
                   <SinglePortfolio
                     image={PortfolioImg6}
                     title="AutoCare Express Network"
+                    href="/case-studies/autocare-express-network"
                     category="Multi-Location GMB & GEO Search Optimization"
                   />
                 </div>
@@ -73,16 +79,19 @@ export default function PortfolioTab() {
                   <SinglePortfolio
                     image={PortfolioImg1}
                     title="Toronto HVAC & Home Services"
+                    href="/case-studies/vancouver-hvac-local-seo"
                     category="Local SEO, #1 on Google Maps (+340% Inbound Calls)"
                   />
                   <SinglePortfolio
                     image={PortfolioImg5}
                     title="Vanguard Legal Advocates"
+                    href="/case-studies/vanguard-legal-advocates"
                     category="Google Search Ads & Local SEO Dominance"
                   />
                   <SinglePortfolio
                     image={PortfolioImg6}
                     title="AutoCare Express Network"
+                    href="/case-studies/autocare-express-network"
                     category="Multi-Location GMB & GEO Search Optimization"
                   />
                 </div>
@@ -93,11 +102,13 @@ export default function PortfolioTab() {
                   <SinglePortfolio
                     image={PortfolioImg2}
                     title="Nordic Apparel E-Commerce"
+                    href="/case-studies/nordic-coast-apparel"
                     category="Paid Ads, Meta & TikTok (6.4x Average ROAS)"
                   />
                   <SinglePortfolio
                     image={PortfolioImg5}
                     title="Vanguard Legal Advocates"
+                    href="/case-studies/vanguard-legal-advocates"
                     category="Google Search Ads & Local SEO Dominance"
                   />
                 </div>
@@ -108,11 +119,13 @@ export default function PortfolioTab() {
                   <SinglePortfolio
                     image={PortfolioImg4}
                     title="FinPulse Banking Portal"
+                    href="/case-studies/finpulse-banking-portal"
                     category="Next.js Full-Stack, High-Speed Performance"
                   />
                   <SinglePortfolio
                     image={PortfolioImg3}
                     title="Apex Dental Care Clinics"
+                    href="/case-studies/apex-dental-clinics"
                     category="Next.js Web App & Patient Portal"
                   />
                 </div>
@@ -123,11 +136,13 @@ export default function PortfolioTab() {
                   <SinglePortfolio
                     image={PortfolioImg3}
                     title="Apex Dental Care Clinics"
+                    href="/case-studies/apex-dental-clinics"
                     category="Local SEO, AI Chatbot Booking Engine"
                   />
                   <SinglePortfolio
                     image={PortfolioImg6}
                     title="AutoCare Express Network"
+                    href="/case-studies/autocare-express-network"
                     category="AI Search Optimization (ChatGPT & Gemini)"
                   />
                 </div>
