@@ -14,6 +14,7 @@ import HeroBg1 from "../../../../public/images/metro_agency_hero_1788191381646.j
 import HeroBg2 from "../../../../public/images/local_seo_growth_1788191403673.jpg";
 import HeroBg3 from "../../../../public/images/paid_ads_roas_1788191423627.jpg";
 import ModalVideo from "react-modal-video";
+import ParticleNetwork from "./ParticleNetwork";
 
 const heroBackgrounds = [HeroBg3, HeroBg2, HeroBg1];
 
@@ -63,6 +64,7 @@ export default function Sliders() {
             </SwiperSlide>
           ))}
         </Swiper>
+        <ParticleNetwork />
         <div
           className="hero-static-content"
           style={{
