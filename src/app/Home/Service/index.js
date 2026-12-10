@@ -2,9 +2,9 @@ import SectionTitle from "@/components/SectionTitle";
 import SingleService from "@/components/SingleService";
 import Link from "next/link";
 
-import ServiceImg1 from "../../../../public/images/services/local-seo-growth.jpg";
-import ServiceImg2 from "../../../../public/images/services/paid-ads-roas-dashboard.jpg";
-import ServiceImg3 from "../../../../public/images/hero/digital-marketing-hero.jpg";
+import ServiceImg1 from "../../../../public/images/home/services/card-01.jpg";
+import ServiceImg2 from "../../../../public/images/home/services/card-02.jpg";
+import ServiceImg3 from "../../../../public/images/home/services/card-03.jpg";
 
 export default function Service() {
   return (

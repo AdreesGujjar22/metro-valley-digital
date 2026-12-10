@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import AboutImg from "../../../../public/images/about/agency-team-collaboration.jpg";
+import AboutImg from "../../../../public/images/home/about/main-01.jpg";
 
 export default function About() {
   return (

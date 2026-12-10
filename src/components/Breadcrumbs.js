@@ -1,5 +1,5 @@
 import Link from "next/link";
-import BreadcrumbBg from "../../public/images/hero/digital-marketing-hero.jpg";
+import BreadcrumbBg from "../../public/images/layout/breadcrumbs/banner-01.jpg";
 
 export default function Breadcrumbs(props) {
   const { title, description, menuLink, menuText, isH1 = true } = props;

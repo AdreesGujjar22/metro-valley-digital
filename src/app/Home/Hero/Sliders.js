@@ -10,9 +10,9 @@ import "swiper/css/navigation";
 import "swiper/css/effect-fade";
 import "react-modal-video/css/modal-video.min.css";
 
-import HeroBg1 from "../../../../public/images/hero/digital-marketing-hero.jpg";
-import HeroBg2 from "../../../../public/images/hero/local-seo-growth-hero.jpg";
-import HeroBg3 from "../../../../public/images/hero/paid-ads-roas-hero.jpg";
+import HeroBg1 from "../../../../public/images/home/hero/slide-01.jpg";
+import HeroBg2 from "../../../../public/images/home/hero/slide-02.jpg";
+import HeroBg3 from "../../../../public/images/home/hero/slide-03.jpg";
 import ModalVideo from "react-modal-video";
 import ParticleNetwork from "./ParticleNetwork";
 

@@ -2,12 +2,12 @@
 
 import SinglePortfolio from "@/components/SinglePortfolio";
 
-import PortfolioImg1 from "../../../../public/images/services/local-seo-maps-ranking.jpg";
-import PortfolioImg2 from "../../../../public/images/services/paid-ads-roas-dashboard.jpg";
-import PortfolioImg3 from "../../../../public/images/services/seo-audit-dashboard.jpg";
-import PortfolioImg4 from "../../../../public/images/services/ai-chatbot-automation.jpg";
-import PortfolioImg5 from "../../../../public/images/services/social-media-marketing.jpg";
-import PortfolioImg6 from "../../../../public/images/services/local-seo-growth.jpg";
+import PortfolioImg1 from "../../../../public/images/home/portfolio/item-01.jpg";
+import PortfolioImg2 from "../../../../public/images/home/portfolio/item-02.jpg";
+import PortfolioImg3 from "../../../../public/images/home/portfolio/item-03.jpg";
+import PortfolioImg4 from "../../../../public/images/home/portfolio/item-04.jpg";
+import PortfolioImg5 from "../../../../public/images/home/portfolio/item-05.jpg";
+import PortfolioImg6 from "../../../../public/images/home/portfolio/item-06.jpg";
 
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 

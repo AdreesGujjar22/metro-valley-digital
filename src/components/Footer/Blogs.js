@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import Feed1 from "../../../public/images/services/local-seo-maps-ranking.jpg";
-import Feed2 from "../../../public/images/services/paid-ads-roas-dashboard.jpg";
+import Feed1 from "../../../public/images/layout/footer/blog-thumb-01.jpg";
+import Feed2 from "../../../public/images/layout/footer/blog-thumb-02.jpg";
 
 export default function Blogs() {
   return (

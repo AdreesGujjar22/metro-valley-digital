@@ -22,7 +22,7 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "https://www.metrovalleydigital.com/images/services/local-seo-maps-ranking.jpg",
+        url: "https://www.metrovalleydigital.com/images/seo/og-default.jpg",
         width: 1200,
         height: 630,
         alt: "Metro Valley Digital Service Areas",
@@ -34,25 +34,25 @@ export const metadata = {
     title: "Vancouver Area SEO Service Locations | Metro Valley Digital",
     description:
       "Metro Valley Digital provides local SEO, paid ads, and web development across Vancouver neighbourhoods, Metro Vancouver cities, and select nearby markets too.",
-    images: ["https://www.metrovalleydigital.com/images/services/local-seo-maps-ranking.jpg"],
+    images: ["https://www.metrovalleydigital.com/images/seo/og-default.jpg"],
   },
 };
 
 const AREA_CARD_IMAGES = {
   neighbourhood: [
-    "/images/service-areas/vancouver-skyline-1.jpg",
-    "/images/service-areas/vancouver-skyline-2.jpg",
+    "/images/service-areas/neighbourhoods/photo-01.jpg",
+    "/images/service-areas/neighbourhoods/photo-02.jpg",
   ],
   metro: [
-    "/images/service-areas/canada-city-skyline-2.jpg",
-    "/images/service-areas/canada-city-buildings.jpg",
-    "/images/service-areas/canada-city-skyline-1.jpg",
-    "/images/service-areas/canada-city-skyline-3.jpg",
+    "/images/service-areas/metro/photo-01.jpg",
+    "/images/service-areas/metro/photo-02.jpg",
+    "/images/service-areas/metro/photo-03.jpg",
+    "/images/service-areas/metro/photo-04.jpg",
   ],
   extended: [
-    "/images/service-areas/toronto-skyline.jpg",
-    "/images/service-areas/edmonton-skyline.jpg",
-    "/images/service-areas/canada-city-skyline-1.jpg",
+    "/images/service-areas/extended/photo-01.jpg",
+    "/images/service-areas/extended/photo-02.jpg",
+    "/images/service-areas/extended/photo-03.jpg",
   ],
 };
 

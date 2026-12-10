@@ -1,4 +1,4 @@
-import bgImg from "../../../../public/images/about/agency-team-collaboration.jpg";
+import bgImg from "../../../../public/images/home/testimonials/background-01.jpg";
 import Sliders from "./Sliders";
 
 export default function Testimonial() {

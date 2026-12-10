@@ -1,4 +1,4 @@
-import NewseletterBg from "../../public/images/about/agency-team-collaboration.jpg";
+import NewseletterBg from "../../public/images/layout/newsletter/background-01.jpg";
 
 export default function Newsletter() {
   return (

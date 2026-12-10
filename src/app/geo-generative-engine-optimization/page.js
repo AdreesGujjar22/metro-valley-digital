@@ -19,7 +19,7 @@ export const metadata = {
     siteName: "Metro Valley Digital",
     images: [
       {
-        url: "https://www.metrovalleydigital.com/images/services/ai-chatbot-automation.jpg",
+        url: "https://www.metrovalleydigital.com/images/seo/og-default.jpg",
         width: 1200,
         height: 630,
         alt: "GEO Generative Engine Optimization - Metro Valley Digital",
@@ -33,7 +33,7 @@ export const metadata = {
     title: "Generative Engine Optimization GEO | Metro Valley Digital",
     description:
       "Metro Valley Digital helps your brand get cited by ChatGPT, Gemini, and Perplexity with AI search entity optimization, structured data, and fact-dense content.",
-    images: ["https://www.metrovalleydigital.com/images/services/ai-chatbot-automation.jpg"],
+    images: ["https://www.metrovalleydigital.com/images/seo/og-default.jpg"],
   },
 };
 

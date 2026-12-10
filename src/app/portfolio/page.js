@@ -21,7 +21,7 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "https://www.metrovalleydigital.com/images/services/seo-audit-dashboard.jpg",
+        url: "https://www.metrovalleydigital.com/images/seo/og-default.jpg",
         width: 1200,
         height: 630,
         alt: "Metro Valley Digital Case Studies",
@@ -33,7 +33,7 @@ export const metadata = {
     title: "Case Studies & Client Growth Results | Metro Valley Digital",
     description:
       "See real client results from Metro Valley Digital: ranking growth, paid ad returns, and revenue wins for Vancouver and North American businesses like yours.",
-    images: ["https://www.metrovalleydigital.com/images/services/seo-audit-dashboard.jpg"],
+    images: ["https://www.metrovalleydigital.com/images/seo/og-default.jpg"],
   },
 };
 

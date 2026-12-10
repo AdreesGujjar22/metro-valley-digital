@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 
-import ServiceImg1 from "../../public/images/services/local-seo-maps-ranking.jpg";
+import ServiceImg1 from "../../public/images/defaults/service-card.jpg";
 
 export default function SingleService(props) {
   const {

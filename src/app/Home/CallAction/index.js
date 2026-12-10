@@ -1,5 +1,5 @@
 import Link from "next/link";
-import bgImg from "../../../../public/images/hero/digital-marketing-hero.jpg";
+import bgImg from "../../../../public/images/home/call-to-action/banner-01.jpg";
 
 export default function CallAction() {
   return (

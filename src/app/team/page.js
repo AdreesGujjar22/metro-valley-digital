@@ -3,14 +3,14 @@ import SectionTitle from "@/components/SectionTitle";
 import SingleTeam from "@/components/SingleTeam";
 import { BreadcrumbSchema } from "@/components/SeoSchemas";
 
-import TeamImg1 from "../../../public/images/team/tariq-vance.jpg";
-import TeamImg2 from "../../../public/images/team/hamza-malik.jpg";
-import TeamImg3 from "../../../public/images/team/zayn-alexander.jpg";
-import TeamImg4 from "../../../public/images/team/sarah-jenkins.jpg";
-import TeamImg5 from "../../../public/images/team/bilal-ahmed.jpg";
-import TeamImg6 from "../../../public/images/team/elena-rostova.jpg";
-import TeamImg7 from "../../../public/images/team/usman-qureshi.jpg";
-import TeamImg8 from "../../../public/images/team/david-chen.jpg";
+import TeamImg1 from "../../../public/images/team/member-01.jpg";
+import TeamImg2 from "../../../public/images/team/member-02.jpg";
+import TeamImg3 from "../../../public/images/team/member-03.jpg";
+import TeamImg4 from "../../../public/images/team/member-04.jpg";
+import TeamImg5 from "../../../public/images/team/member-05.jpg";
+import TeamImg6 from "../../../public/images/team/member-06.jpg";
+import TeamImg7 from "../../../public/images/team/member-07.jpg";
+import TeamImg8 from "../../../public/images/team/member-08.jpg";
 
 export const metadata = {
   title: { absolute: "Meet Our Vancouver Growth Team Today | Metro Valley Digital" },
@@ -29,7 +29,7 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "https://www.metrovalleydigital.com/images/team/tariq-vance.jpg",
+        url: "https://www.metrovalleydigital.com/images/seo/og-default.jpg",
         width: 1200,
         height: 630,
         alt: "Metro Valley Digital Team Leadership",
@@ -41,7 +41,7 @@ export const metadata = {
     title: "Meet Our Vancouver Growth Team Today | Metro Valley Digital",
     description:
       "Meet the strategists, engineers, and marketers at Metro Valley Digital who plan and run every SEO, paid ad, and web development campaign for our clients here.",
-    images: ["https://www.metrovalleydigital.com/images/team/tariq-vance.jpg"],
+    images: ["https://www.metrovalleydigital.com/images/seo/og-default.jpg"],
   },
 };
 

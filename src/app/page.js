@@ -29,7 +29,7 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "https://www.metrovalleydigital.com/images/hero/digital-marketing-hero.jpg",
+        url: "https://www.metrovalleydigital.com/images/seo/og-default.jpg",
         width: 1200,
         height: 630,
         alt: "Metro Valley Digital Growth Agency Vancouver",
@@ -41,7 +41,7 @@ export const metadata = {
     title: "AI-Powered Digital Marketing Solutions For Business Growth In Canada, Canada",
     description:
       "Metro Valley Digital optimizes Google Business Profiles and local SEO for Vancouver businesses, driving Google Map Pack rankings, calls, and 5-star reviews.",
-    images: ["https://www.metrovalleydigital.com/images/hero/digital-marketing-hero.jpg"],
+    images: ["https://www.metrovalleydigital.com/images/seo/og-default.jpg"],
   },
 };
 

@@ -8,14 +8,14 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay } from "swiper/modules";
 import SingleBlog from "@/components/SingleBlog";
 
-import BlogImg1 from "../../../../public/images/services/local-seo-maps-ranking.jpg";
-import BlogImg2 from "../../../../public/images/services/paid-ads-roas-dashboard.jpg";
-import BlogImg3 from "../../../../public/images/services/ai-chatbot-automation.jpg";
-import BlogImg4 from "../../../../public/images/services/seo-audit-dashboard.jpg";
-import AdminImg1 from "../../../../public/images/team/tariq-vance.jpg";
-import AdminImg2 from "../../../../public/images/team/hamza-malik.jpg";
-import AdminImg3 from "../../../../public/images/team/zayn-alexander.jpg";
-import AdminImg4 from "../../../../public/images/team/ayla-campbell.jpg";
+import BlogImg1 from "../../../../public/images/home/blog/cover-01.jpg";
+import BlogImg2 from "../../../../public/images/home/blog/cover-02.jpg";
+import BlogImg3 from "../../../../public/images/home/blog/cover-03.jpg";
+import BlogImg4 from "../../../../public/images/home/blog/cover-04.jpg";
+import AdminImg1 from "../../../../public/images/home/blog/author-01.jpg";
+import AdminImg2 from "../../../../public/images/home/blog/author-02.jpg";
+import AdminImg3 from "../../../../public/images/home/blog/author-03.jpg";
+import AdminImg4 from "../../../../public/images/home/blog/author-04.jpg";
 
 export default function Sliders() {
   return (

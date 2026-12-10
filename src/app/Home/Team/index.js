@@ -1,10 +1,10 @@
 import SectionTitle from "@/components/SectionTitle";
 import SingleTeam from "@/components/SingleTeam";
 
-import TeamImg1 from "../../../../public/images/team/tariq-vance.jpg";
-import TeamImg2 from "../../../../public/images/team/hamza-malik.jpg";
-import TeamImg3 from "../../../../public/images/team/zayn-alexander.jpg";
-import TeamImg4 from "../../../../public/images/team/ayla-campbell.jpg";
+import TeamImg1 from "../../../../public/images/home/team/member-01.jpg";
+import TeamImg2 from "../../../../public/images/home/team/member-02.jpg";
+import TeamImg3 from "../../../../public/images/home/team/member-03.jpg";
+import TeamImg4 from "../../../../public/images/home/team/member-04.jpg";
 
 export default function Team() {
   return (

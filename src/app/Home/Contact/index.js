@@ -1,5 +1,5 @@
 import Form from "./Form";
-import ContactBg from "../../../../public/images/about/contact-consultation.jpg";
+import ContactBg from "../../../../public/images/home/contact/banner-01.jpg";
 
 export default function Contact() {
   return (

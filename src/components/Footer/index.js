@@ -3,7 +3,7 @@ import Links from "./Links";
 import Contact from "./Contact";
 import Copyright from "./Copyright";
 
-import FooterBg from "../../../public/images/hero/digital-marketing-hero.jpg";
+import FooterBg from "../../../public/images/layout/footer/background-01.jpg";
 
 export default function Footer() {
   return (

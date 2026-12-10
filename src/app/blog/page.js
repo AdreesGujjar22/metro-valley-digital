@@ -21,7 +21,7 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "https://www.metrovalleydigital.com/images/services/local-seo-maps-ranking.jpg",
+        url: "https://www.metrovalleydigital.com/images/seo/og-default.jpg",
         width: 1200,
         height: 630,
         alt: "Metro Valley Digital Blog Insights",
@@ -33,7 +33,7 @@ export const metadata = {
     title: "Vancouver SEO & Marketing Blog Hub | Metro Valley Digital",
     description:
       "Read practical SEO, paid ads, and web development guides from Metro Valley Digital. Real case studies and tactics our Vancouver growth team uses for clients.",
-    images: ["https://www.metrovalleydigital.com/images/services/local-seo-maps-ranking.jpg"],
+    images: ["https://www.metrovalleydigital.com/images/seo/og-default.jpg"],
   },
 };
 

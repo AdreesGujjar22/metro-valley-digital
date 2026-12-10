@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import TeamImg from "../../public/images/team/tariq-vance.jpg";
+import TeamImg from "../../public/images/defaults/team-member.jpg";
 import Link from "next/link";
 
 export default function SingleTeam(props) {
