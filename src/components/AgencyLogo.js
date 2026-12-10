@@ -9,7 +9,7 @@ export default function AgencyLogo({ isLight = false, light = false, className =
       style={{ display: "inline-flex", alignItems: "center", ...style }}
     >
       <Image
-        src="/images/site_logo.png"
+        src="/images/brand/site-logo.png"
         alt="Metro Valley Digital Agency"
         width={160}
         height={48}

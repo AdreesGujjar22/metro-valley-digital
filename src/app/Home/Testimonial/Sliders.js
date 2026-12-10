@@ -10,9 +10,9 @@ import { Autoplay, Pagination } from "swiper/modules";
 import Link from "next/link";
 import Image from "next/image";
 
-import TestimonialImg1 from "../../../../public/images/testi_marcus_1788194200341.jpg";
-import TestimonialImg2 from "../../../../public/images/testi_sarah_1788194216686.jpg";
-import TestimonialImg3 from "../../../../public/images/testi_dr_farhan_1788194231553.jpg";
+import TestimonialImg1 from "../../../../public/images/testimonials/marcus-sterling.jpg";
+import TestimonialImg2 from "../../../../public/images/testimonials/sarah-lindqvist.jpg";
+import TestimonialImg3 from "../../../../public/images/testimonials/ryan-vance.jpg";
 
 export default function Sliders() {
   const [testimonialSliders, settestimonialSliders] = useState([

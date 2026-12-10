@@ -35,7 +35,7 @@ export const metadata = {
   applicationName: "Metro Valley Digital",
   icons: {
     icon: {
-      url: "/images/favicon.png",
+      url: "/images/brand/favicon.png",
       type: "image/png",
     },
   },
@@ -83,7 +83,7 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "https://www.metrovalleydigital.com/images/metro_agency_hero_1788191381646.jpg",
+        url: "https://www.metrovalleydigital.com/images/hero/digital-marketing-hero.jpg",
         width: 1200,
         height: 630,
         alt: "Metro Valley Digital - Growth Agency & Software House",
@@ -95,7 +95,7 @@ export const metadata = {
     title: "Metro Valley Digital | SEO & Growth Marketing Agency",
     description:
       "Vancouver-based SEO and growth marketing agency helping local businesses rank #1 on Google, scale paid ads, and build custom web and AI software.",
-    images: ["https://www.metrovalleydigital.com/images/metro_agency_hero_1788191381646.jpg"],
+    images: ["https://www.metrovalleydigital.com/images/hero/digital-marketing-hero.jpg"],
     creator: "@metrovalleydig",
   },
   robots: {

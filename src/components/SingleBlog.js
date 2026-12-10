@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import BlogImg from "../../public/images/local_seo_maps_1788193488227.jpg";
-import AdminImg from "../../public/images/team_toronto_lead_1788194135436.jpg";
+import BlogImg from "../../public/images/services/local-seo-maps-ranking.jpg";
+import AdminImg from "../../public/images/team/tariq-vance.jpg";
 
 export default function SingleBlog(props) {
   const { image, date, title, adminImg, adminTitle, comments, reviews, slug } = props;

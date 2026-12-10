@@ -1,9 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { Offcanvas } from "react-bootstrap";
 import AgencyLogo from "./AgencyLogo";
 
 export default function MobileOffcanvas({ isSticky = false }) {
@@ -11,6 +10,19 @@ export default function MobileOffcanvas({ isSticky = false }) {
 
   const [show, setShow] = useState(false);
   const [openSubMenu, setOpenSubMenu] = useState(null);
+
+  // lock page scroll while open + close on Escape
+  useEffect(() => {
+    if (!show) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e) => e.key === "Escape" && setShow(false);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [show]);
 
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
@@ -78,11 +90,12 @@ export default function MobileOffcanvas({ isSticky = false }) {
       </button>
 
       {/* <!-- Mobile Menu Modal --> */}
-      <Offcanvas show={show} onHide={handleClose} className="mobile-menu-modal">
+      <div className={`mm-backdrop${show ? " open" : ""}`} onClick={handleClose} aria-hidden="true" />
+      <aside className={`mobile-menu-modal mm-drawer${show ? " open" : ""}`} aria-hidden={!show} {...(!show ? { inert: "" } : {})}>
         <div className="modal-dialog offcanvas-dialog">
           <div className="modal-content">
             <div className="modal-header offcanvas-header">
-              <div className="offcanvas-logo" onClick={handleClose}>
+              <div className="offcanvas-logo" onClick={handleClose} style={{ backgroundColor: "#1e293b", borderRadius: "8px", padding: "4px 8px", width: "fit-content" }}>
                 <AgencyLogo />
               </div>
               <button type="button" className="btn-close" onClick={handleClose}>
@@ -350,7 +363,7 @@ export default function MobileOffcanvas({ isSticky = false }) {
             </div>
           </div>
         </div>
-      </Offcanvas>
+      </aside>
       {/* <!-- End Mobile Menu Modal --> */}
     </>
   );

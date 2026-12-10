@@ -3960,3 +3960,50 @@ section.hero-area {
     min-height: 520px;
   }
 }
+
+/* Mobile menu drawer: identical smooth motion for open and close */
+.mm-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  z-index: 9999998;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+}
+.mm-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.4s ease, visibility 0s;
+}
+.mobile-menu-modal.mm-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(88vw, 400px);
+  height: 100vh;
+  height: 100dvh;
+  background: #fff;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  z-index: 9999999;
+  transform: translateX(-100%);
+  visibility: hidden;
+  box-shadow: none;
+  transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.4s ease, visibility 0s linear 0.4s;
+  will-change: transform;
+}
+.mobile-menu-modal.mm-drawer.open {
+  transform: translateX(0);
+  visibility: visible;
+  box-shadow: 12px 0 40px rgba(15, 23, 42, 0.25);
+  transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.4s ease, visibility 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mm-backdrop, .mobile-menu-modal.mm-drawer { transition-duration: 0.01s !important; }
+}
+.mobile-menu-modal.mm-drawer .offcanvas-dialog {
+  width: 100%;
+  max-width: 100%;
+}

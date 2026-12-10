@@ -2,12 +2,12 @@
 
 import SinglePortfolio from "@/components/SinglePortfolio";
 
-import PortfolioImg1 from "../../../../public/images/local_seo_maps_1788193488227.jpg";
-import PortfolioImg2 from "../../../../public/images/paid_ads_roas_1788191423627.jpg";
-import PortfolioImg3 from "../../../../public/images/seo_audit_screen_1788193501910.jpg";
-import PortfolioImg4 from "../../../../public/images/ai_code_agents_1788193536610.jpg";
-import PortfolioImg5 from "../../../../public/images/smm_video_growth_1788193518995.jpg";
-import PortfolioImg6 from "../../../../public/images/local_seo_growth_1788191403673.jpg";
+import PortfolioImg1 from "../../../../public/images/services/local-seo-maps-ranking.jpg";
+import PortfolioImg2 from "../../../../public/images/services/paid-ads-roas-dashboard.jpg";
+import PortfolioImg3 from "../../../../public/images/services/seo-audit-dashboard.jpg";
+import PortfolioImg4 from "../../../../public/images/services/ai-chatbot-automation.jpg";
+import PortfolioImg5 from "../../../../public/images/services/social-media-marketing.jpg";
+import PortfolioImg6 from "../../../../public/images/services/local-seo-growth.jpg";
 
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 
