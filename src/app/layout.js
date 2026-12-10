@@ -4,7 +4,7 @@ import Newsletter from "@/components/Newsletter";
 import Footer from "@/components/Footer";
 import GmbProfile from "./Home/GmbProfile";
 import ScrollTop from "@/components/ScrollTop";
-import WhatsAppFloating from "@/components/WhatsAppFloating";
+import ContactFab from "@/components/ContactFab";
 import ColorLayout from "@/components/ColorLayout";
 import Preloader from "@/components/Preloader";
 import AnimationProvider from "@/components/AnimationProvider";
@@ -35,7 +35,7 @@ export const metadata = {
   applicationName: "Metro Valley Digital",
   icons: {
     icon: {
-      url: "/images/favicon.png",
+      url: "/images/brand/favicon.png",
       type: "image/png",
     },
   },
@@ -83,7 +83,7 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "https://www.metrovalleydigital.com/images/metro_agency_hero_1788191381646.jpg",
+        url: "https://www.metrovalleydigital.com/images/seo/og-default.jpg",
         width: 1200,
         height: 630,
         alt: "Metro Valley Digital - Growth Agency & Software House",
@@ -95,7 +95,7 @@ export const metadata = {
     title: "Metro Valley Digital | SEO & Growth Marketing Agency",
     description:
       "Vancouver-based SEO and growth marketing agency helping local businesses rank #1 on Google, scale paid ads, and build custom web and AI software.",
-    images: ["https://www.metrovalleydigital.com/images/metro_agency_hero_1788191381646.jpg"],
+    images: ["https://www.metrovalleydigital.com/images/seo/og-default.jpg"],
     creator: "@metrovalleydig",
   },
   robots: {
@@ -128,7 +128,7 @@ export default function RootLayout({ children }) {
               <GmbProfile />
               <Footer />
               <ScrollTop />
-              <WhatsAppFloating />
+              <ContactFab />
               <Script src="/js/bootstrap.min.js"></Script>
             </AnimationProvider>
           </ColorLayout>

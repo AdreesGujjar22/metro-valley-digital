@@ -10,9 +10,9 @@ import "swiper/css/navigation";
 import "swiper/css/effect-fade";
 import "react-modal-video/css/modal-video.min.css";
 
-import HeroBg1 from "../../../../public/images/metro_agency_hero_1788191381646.jpg";
-import HeroBg2 from "../../../../public/images/local_seo_growth_1788191403673.jpg";
-import HeroBg3 from "../../../../public/images/paid_ads_roas_1788191423627.jpg";
+import HeroBg1 from "../../../../public/images/home/hero/slide-01.jpg";
+import HeroBg2 from "../../../../public/images/home/hero/slide-02.jpg";
+import HeroBg3 from "../../../../public/images/home/hero/slide-03.jpg";
 import ModalVideo from "react-modal-video";
 import ParticleNetwork from "./ParticleNetwork";
 
@@ -71,8 +71,8 @@ export default function Sliders() {
             position: "absolute",
             inset: 0,
             display: "flex",
-            alignItems: "flex-start",
-            paddingTop: "clamp(100px, 19vh, 170px)",
+            alignItems: "center",
+            paddingTop: "clamp(80px, 11vh, 120px)",
             boxSizing: "border-box",
             zIndex: 2,
             pointerEvents: "none",

@@ -12,12 +12,12 @@ export function SitewideSchemas() {
     url: "https://www.metrovalleydigital.com",
     logo: {
       "@type": "ImageObject",
-      url: "https://www.metrovalleydigital.com/images/site_logo.png",
+      url: "https://www.metrovalleydigital.com/images/brand/site-logo.png",
       caption: "Metro Valley Digital Agency Logo",
       width: 512,
       height: 160,
     },
-    image: "https://www.metrovalleydigital.com/images/metro_agency_hero_1788191381646.jpg",
+    image: "https://www.metrovalleydigital.com/images/seo/og-default.jpg",
     description: COMPANY_INFO.description,
     email: COMPANY_INFO.email,
     telephone: COMPANY_INFO.phone,
@@ -55,7 +55,7 @@ export function SitewideSchemas() {
     telephone: "+1 778-608-0909",
     email: COMPANY_INFO.email,
     priceRange: "$$",
-    image: "https://www.metrovalleydigital.com/images/metro_agency_hero_1788191381646.jpg",
+    image: "https://www.metrovalleydigital.com/images/seo/og-default.jpg",
     sameAs: [
       COMPANY_INFO.socials.facebook,
       COMPANY_INFO.socials.linkedin,
@@ -454,7 +454,7 @@ export function ArticleSchema({ title, description, datePublished, dateModified,
     "@type": "BlogPosting",
     headline: title,
     description: description,
-    image: image || "https://www.metrovalleydigital.com/images/local_seo_maps_1788193488227.jpg",
+    image: image || "https://www.metrovalleydigital.com/images/seo/og-default.jpg",
     datePublished: datePublished || "2026-01-15T09:00:00+00:00",
     dateModified: dateModified || "2026-08-20T12:00:00+00:00",
     mainEntityOfPage: {
@@ -475,7 +475,7 @@ export function ArticleSchema({ title, description, datePublished, dateModified,
       name: "Metro Valley Digital",
       logo: {
         "@type": "ImageObject",
-        url: "https://www.metrovalleydigital.com/images/site_logo.png",
+        url: "https://www.metrovalleydigital.com/images/brand/site-logo.png",
       },
     },
   };
@@ -661,7 +661,7 @@ export function CaseStudySchema({ project }) {
       name: "Metro Valley Digital",
       logo: {
         "@type": "ImageObject",
-        url: "https://www.metrovalleydigital.com/images/site_logo.png",
+        url: "https://www.metrovalleydigital.com/images/brand/site-logo.png",
       },
     },
   };

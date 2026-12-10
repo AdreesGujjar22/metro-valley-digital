@@ -149,12 +149,6 @@ a:active {
 }
 
 /* Hero Section Spacing Optimization */
-.hero-area {
-  height: auto !important;
-}
-.hero-slider .single-slider {
-  height: auto !important;
-}
 .hero-area .hero-content {
   margin: 0 !important;
 }

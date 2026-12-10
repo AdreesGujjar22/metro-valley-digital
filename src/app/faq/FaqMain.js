@@ -4,7 +4,7 @@ import Image from "next/image";
 import FaqAccordion from "@/components/FaqAccordion";
 import SectionTitle from "@/components/SectionTitle";
 
-import FaqImg from "../../../public/images/agency_workspace_1788191445921.jpg";
+import FaqImg from "../../../public/images/faq/banner-01.jpg";
 
 const faqItems = [
   {

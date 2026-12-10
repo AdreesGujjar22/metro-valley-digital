@@ -1,10 +1,10 @@
 import SectionTitle from "@/components/SectionTitle";
 import SingleTeam from "@/components/SingleTeam";
 
-import TeamImg1 from "../../../../public/images/team_toronto_lead_1788194135436.jpg";
-import TeamImg2 from "../../../../public/images/team_paid_media_lead_1788194149805.jpg";
-import TeamImg3 from "../../../../public/images/team_ai_architect_1788194166603.jpg";
-import TeamImg4 from "../../../../public/images/team_growth_strategist_1788194183743.jpg";
+import TeamImg1 from "../../../../public/images/home/team/member-01.jpg";
+import TeamImg2 from "../../../../public/images/home/team/member-02.jpg";
+import TeamImg3 from "../../../../public/images/home/team/member-03.jpg";
+import TeamImg4 from "../../../../public/images/home/team/member-04.jpg";
 
 export default function Team() {
   return (
