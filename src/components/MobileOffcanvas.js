@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import AgencyLogo from "./AgencyLogo";
@@ -10,6 +11,8 @@ export default function MobileOffcanvas({ isSticky = false }) {
 
   const [show, setShow] = useState(false);
   const [openSubMenu, setOpenSubMenu] = useState(null);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   // lock page scroll while open + close on Escape
   useEffect(() => {
@@ -90,7 +93,10 @@ export default function MobileOffcanvas({ isSticky = false }) {
       </button>
 
       {/* <!-- Mobile Menu Modal --> */}
-      <div className={`mm-backdrop${show ? " open" : ""}`} onClick={handleClose} aria-hidden="true" />
+      {mounted &&
+        createPortal(
+          <>
+          <div className={`mm-backdrop${show ? " open" : ""}`} onClick={handleClose} aria-hidden="true" />
       <aside className={`mobile-menu-modal mm-drawer${show ? " open" : ""}`} aria-hidden={!show} {...(!show ? { inert: "" } : {})}>
         <div className="modal-dialog offcanvas-dialog">
           <div className="modal-content">
@@ -364,6 +370,9 @@ export default function MobileOffcanvas({ isSticky = false }) {
           </div>
         </div>
       </aside>
+          </>,
+          document.body
+        )}
       {/* <!-- End Mobile Menu Modal --> */}
     </>
   );

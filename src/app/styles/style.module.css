@@ -3979,7 +3979,7 @@ section.hero-area {
 .mobile-menu-modal.mm-drawer {
   position: fixed;
   top: 0;
-  left: 0;
+  right: 0;
   bottom: 0;
   width: min(88vw, 400px);
   height: 100vh;
@@ -3988,7 +3988,7 @@ section.hero-area {
   overflow-y: auto;
   overscroll-behavior: contain;
   z-index: 9999999;
-  transform: translateX(-100%);
+  transform: translateX(100%);
   visibility: hidden;
   box-shadow: none;
   transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.4s ease, visibility 0s linear 0.4s;
@@ -3997,7 +3997,7 @@ section.hero-area {
 .mobile-menu-modal.mm-drawer.open {
   transform: translateX(0);
   visibility: visible;
-  box-shadow: 12px 0 40px rgba(15, 23, 42, 0.25);
+  box-shadow: -12px 0 40px rgba(15, 23, 42, 0.25);
   transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.4s ease, visibility 0s;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -4006,4 +4006,17 @@ section.hero-area {
 .mobile-menu-modal.mm-drawer .offcanvas-dialog {
   width: 100%;
   max-width: 100%;
+}
+
+/* Section eyebrow (tilted label): bg now sizes to the text with side spacing */
+.section-title h6,
+.section-title .eyebrow {
+  padding: 0 34px;
+}
+.section-title h6::before,
+.section-title .eyebrow::before {
+  left: 0;
+  right: 0;
+  width: auto;
+  margin-left: 0;
 }

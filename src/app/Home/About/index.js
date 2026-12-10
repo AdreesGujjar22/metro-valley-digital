@@ -92,8 +92,8 @@ export default function About() {
                     </div>
                   </div>
                 </div>
-                <div className="about-theme-btn mt-4 pt-2">
-                  <Link href="/about-us" className="theme-btn me-3">
+                <div className="about-theme-btn mt-4 pt-2 d-flex flex-wrap gap-3">
+                  <Link href="/about-us" className="theme-btn">
                     Learn More About Our Team
                   </Link>
                   <Link href="/contact" className="btn btn-outline-light px-4 py-2" style={{ borderRadius: "6px", fontWeight: "600", height: "48px", display: "inline-flex", alignItems: "center" }}>
