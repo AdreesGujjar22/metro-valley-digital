@@ -50,14 +50,15 @@ export default function ParticleNetwork({
       canvas.style.height = h + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      link = mobile ? 90 : 125;
+      link = mobile ? 100 : 130;
       link2 = link * link;
       cell = link;
       cols = Math.ceil(w / cell) + 1;
       rows = Math.ceil(h / cell) + 1;
-      speed = (mobile ? 0.3 : 0.35) * (reduceMotion ? 0.6 : 1);
+      // px per second - same speed on phones and desktop
+      speed = 55 * (reduceMotion ? 0.7 : 1);
 
-      const count = Math.min(mobile ? 50 : 110, Math.round((w * h) / (mobile ? 6500 : 9000)));
+      const count = Math.min(mobile ? 90 : 170, Math.round((w * h) / (mobile ? 4200 : 6200)));
       dots = Array.from({ length: count }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
@@ -68,7 +69,7 @@ export default function ParticleNetwork({
       }));
     };
 
-    const draw = (move) => {
+    const draw = (move, dt = 0.033) => {
       ctx.clearRect(0, 0, w, h);
 
       // move + bin into grid
@@ -76,8 +77,8 @@ export default function ParticleNetwork({
       for (let i = 0; i < dots.length; i++) {
         const a = dots[i];
         if (move) {
-          a.x += a.vx;
-          a.y += a.vy;
+          a.x += a.vx * dt;
+          a.y += a.vy * dt;
           if (a.x < 0) a.x = w; else if (a.x > w) a.x = 0;
           if (a.y < 0) a.y = h; else if (a.y > h) a.y = 0;
           const mx = a.x - mouse.x, my = a.y - mouse.y, md = mx * mx + my * my;
@@ -159,12 +160,14 @@ export default function ParticleNetwork({
     const loop = (t) => {
       raf = requestAnimationFrame(loop);
       if (t - last < FRAME) return;
+      const dt = Math.min((t - last) / 1000, 0.06);
       last = t;
-      draw(true);
+      draw(true, dt);
     };
     const start = () => {
       if (running || !visible || document.hidden) return;
       running = true;
+      last = performance.now();
       raf = requestAnimationFrame(loop);
     };
     const stop = () => {

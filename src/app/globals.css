@@ -27,18 +27,8 @@ a:active {
 }
 
 @media (max-width: 991px) {
-  .header-wrapper {
-    position: relative !important;
-    background: #0f172a;
-  }
-  .header.header-transparent {
-    background: #0f172a !important;
-  }
-  .header.header-transparent .logo a {
-    color: #ffffff !important;
-  }
   .breadcrumbs {
-    padding: 70px 0 50px !important;
+    padding: 150px 0 50px !important;
   }
   .mobile-menu-offcanvas-toggler {
     display: inline-flex !important;
@@ -54,7 +44,6 @@ a:active {
   }
   .topbar {
     padding: 6px 0 !important;
-    background: #0b1120 !important;
   }
   .topbar .topbar-address ul li a,
   .topbar .topbar-address ul li .topbar-location {
