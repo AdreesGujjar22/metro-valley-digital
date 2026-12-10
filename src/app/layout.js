@@ -4,7 +4,7 @@ import Newsletter from "@/components/Newsletter";
 import Footer from "@/components/Footer";
 import GmbProfile from "./Home/GmbProfile";
 import ScrollTop from "@/components/ScrollTop";
-import WhatsAppFloating from "@/components/WhatsAppFloating";
+import ContactFab from "@/components/ContactFab";
 import ColorLayout from "@/components/ColorLayout";
 import Preloader from "@/components/Preloader";
 import AnimationProvider from "@/components/AnimationProvider";
@@ -128,7 +128,7 @@ export default function RootLayout({ children }) {
               <GmbProfile />
               <Footer />
               <ScrollTop />
-              <WhatsAppFloating />
+              <ContactFab />
               <Script src="/js/bootstrap.min.js"></Script>
             </AnimationProvider>
           </ColorLayout>

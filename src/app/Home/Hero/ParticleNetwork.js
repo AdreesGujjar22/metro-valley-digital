@@ -3,17 +3,13 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Lightweight floating-dots network (constellation) background.
- * Zero dependencies: a single <canvas>, ~2KB, pauses when off-screen / tab hidden,
- * scales dot count to screen size and respects prefers-reduced-motion.
+ * Lightweight floating-dots network. Zero dependencies, single <canvas>.
+ * Optimised: spatial grid (no O(n²) loop), batched line paths, pre-rendered glow
+ * sprite (no shadowBlur), 30fps cap, DPR 1 on mobile, pauses off-screen / hidden tab.
  */
 export default function ParticleNetwork({
-  color = "134, 239, 172", // light green (rgb) - matches theme --primary-color-light
+  color = "134, 239, 172",
   accent = "255, 255, 255",
-  linkDistance = 130,
-  density = 4700, // px² per dot (higher = fewer dots)
-  maxDots = 180,
-  speed = 0.35,
 }) {
   const canvasRef = useRef(null);
 
@@ -22,96 +18,152 @@ export default function ParticleNetwork({
     if (!canvas) return;
     const parent = canvas.parentElement;
     const ctx = canvas.getContext("2d");
+    // Phones often have "reduce motion" on (battery saver) - still animate, just gentler.
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    let w = 0, h = 0, dpr = 1, dots = [], raf = 0, running = false, visible = true;
+    const FRAME = 1000 / 30;
+    const BUCKETS = 4;
+    let w = 0, h = 0, dots = [], raf = 0, running = false, visible = true, last = 0;
+    let link = 120, link2 = link * link, cell = link, cols = 0, rows = 0, grid = [];
+    let speed = 0.35;
     const mouse = { x: -9999, y: -9999 };
 
+    // pre-rendered glow sprite
+    const sprite = document.createElement("canvas");
+    sprite.width = sprite.height = 24;
+    const sctx = sprite.getContext("2d");
+    const g = sctx.createRadialGradient(12, 12, 0, 12, 12, 12);
+    g.addColorStop(0, `rgba(${accent}, 1)`);
+    g.addColorStop(0.25, `rgba(${color}, 0.85)`);
+    g.addColorStop(1, `rgba(${color}, 0)`);
+    sctx.fillStyle = g;
+    sctx.fillRect(0, 0, 24, 24);
+
     const build = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const mobile = window.innerWidth < 768;
+      const dpr = mobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
       w = parent.clientWidth;
       h = parent.clientHeight;
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
       canvas.style.width = w + "px";
       canvas.style.height = h + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.min(maxDots, Math.round((w * h) / density));
+
+      link = mobile ? 90 : 125;
+      link2 = link * link;
+      cell = link;
+      cols = Math.ceil(w / cell) + 1;
+      rows = Math.ceil(h / cell) + 1;
+      speed = (mobile ? 0.3 : 0.35) * (reduceMotion ? 0.6 : 1);
+
+      const count = Math.min(mobile ? 50 : 110, Math.round((w * h) / (mobile ? 6500 : 9000)));
       dots = Array.from({ length: count }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
         vx: (Math.random() - 0.5) * speed * 2,
         vy: (Math.random() - 0.5) * speed * 2,
-        r: Math.random() * 1.4 + 0.8,
-        bright: Math.random() < 0.18, // a few glowing dots for depth
+        r: Math.random() * 1.2 + 0.9,
+        bright: Math.random() < 0.15,
       }));
     };
 
-    const draw = () => {
+    const draw = (move) => {
       ctx.clearRect(0, 0, w, h);
-      const ld2 = linkDistance * linkDistance;
 
+      // move + bin into grid
+      grid = new Array(cols * rows);
       for (let i = 0; i < dots.length; i++) {
         const a = dots[i];
-        if (!reduceMotion) {
+        if (move) {
           a.x += a.vx;
           a.y += a.vy;
-          if (a.x < -10) a.x = w + 10; else if (a.x > w + 10) a.x = -10;
-          if (a.y < -10) a.y = h + 10; else if (a.y > h + 10) a.y = -10;
-          // gentle push away from cursor
+          if (a.x < 0) a.x = w; else if (a.x > w) a.x = 0;
+          if (a.y < 0) a.y = h; else if (a.y > h) a.y = 0;
           const mx = a.x - mouse.x, my = a.y - mouse.y, md = mx * mx + my * my;
-          if (md < 14400 && md > 1) {
-            const f = (1 - md / 14400) * 0.6;
-            a.x += (mx / Math.sqrt(md)) * f;
-            a.y += (my / Math.sqrt(md)) * f;
+          if (md < 10000 && md > 1) {
+            const f = (1 - md / 10000) * 0.5 / Math.sqrt(md);
+            a.x += mx * f;
+            a.y += my * f;
           }
         }
+        const k = Math.floor(a.y / cell) * cols + Math.floor(a.x / cell);
+        (grid[k] || (grid[k] = [])).push(a);
+      }
 
-        for (let j = i + 1; j < dots.length; j++) {
-          const b = dots[j];
-          const dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
-          if (d2 < ld2) {
-            ctx.strokeStyle = `rgba(${color}, ${(1 - d2 / ld2) * 0.38})`;
-            ctx.lineWidth = 0.8;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
+      // lines, batched by alpha bucket (one stroke per bucket)
+      const paths = [];
+      for (let b = 0; b < BUCKETS; b++) paths.push(new Path2D());
+      for (let cy = 0; cy < rows; cy++) {
+        for (let cx = 0; cx < cols; cx++) {
+          const cellDots = grid[cy * cols + cx];
+          if (!cellDots) continue;
+          for (let ny = cy; ny <= cy + 1 && ny < rows; ny++) {
+            for (let nx = cx - 1; nx <= cx + 1; nx++) {
+              if (nx < 0 || nx >= cols || (ny === cy && nx < cx)) continue;
+              const other = grid[ny * cols + nx];
+              if (!other) continue;
+              const same = other === cellDots;
+              for (let i = 0; i < cellDots.length; i++) {
+                const a = cellDots[i];
+                for (let j = same ? i + 1 : 0; j < other.length; j++) {
+                  const o = other[j];
+                  const dx = a.x - o.x, dy = a.y - o.y, d2 = dx * dx + dy * dy;
+                  if (d2 < link2) {
+                    const p = paths[Math.min(BUCKETS - 1, Math.floor((1 - d2 / link2) * BUCKETS))];
+                    p.moveTo(a.x, a.y);
+                    p.lineTo(o.x, o.y);
+                  }
+                }
+              }
+            }
           }
         }
+      }
+      ctx.lineWidth = 0.8;
+      for (let b = 0; b < BUCKETS; b++) {
+        ctx.strokeStyle = `rgba(${color}, ${0.08 + (b / (BUCKETS - 1)) * 0.32})`;
+        ctx.stroke(paths[b]);
+      }
 
-        // lines to cursor
-        const cx = a.x - mouse.x, cy = a.y - mouse.y, cd2 = cx * cx + cy * cy;
-        if (cd2 < 25600) {
-          ctx.strokeStyle = `rgba(${accent}, ${(1 - cd2 / 25600) * 0.45})`;
-          ctx.lineWidth = 0.8;
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.stroke();
-        }
-
+      // cursor lines
+      if (mouse.x > -999) {
+        ctx.strokeStyle = `rgba(${accent}, 0.35)`;
         ctx.beginPath();
-        ctx.arc(a.x, a.y, a.bright ? a.r + 0.8 : a.r, 0, Math.PI * 2);
-        if (a.bright) {
-          ctx.shadowColor = `rgba(${color}, 0.9)`;
-          ctx.shadowBlur = 10;
-          ctx.fillStyle = `rgba(${accent}, 0.95)`;
-        } else {
-          ctx.shadowBlur = 0;
-          ctx.fillStyle = `rgba(${color}, 0.7)`;
+        for (let i = 0; i < dots.length; i++) {
+          const a = dots[i], dx = a.x - mouse.x, dy = a.y - mouse.y;
+          if (dx * dx + dy * dy < 19600) {
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(mouse.x, mouse.y);
+          }
         }
-        ctx.fill();
-        ctx.shadowBlur = 0;
+        ctx.stroke();
+      }
+
+      // dots: one batched path + sprites for glowing ones
+      ctx.fillStyle = `rgba(${color}, 0.75)`;
+      ctx.beginPath();
+      for (let i = 0; i < dots.length; i++) {
+        const a = dots[i];
+        if (a.bright) continue;
+        ctx.moveTo(a.x + a.r, a.y);
+        ctx.arc(a.x, a.y, a.r, 0, 6.2832);
+      }
+      ctx.fill();
+      for (let i = 0; i < dots.length; i++) {
+        const a = dots[i];
+        if (a.bright) ctx.drawImage(sprite, a.x - 9, a.y - 9, 18, 18);
       }
     };
 
-    const loop = () => {
-      draw();
+    const loop = (t) => {
       raf = requestAnimationFrame(loop);
+      if (t - last < FRAME) return;
+      last = t;
+      draw(true);
     };
     const start = () => {
-      if (running || reduceMotion || !visible || document.hidden) return;
+      if (running || !visible || document.hidden) return;
       running = true;
       raf = requestAnimationFrame(loop);
     };
@@ -120,21 +172,27 @@ export default function ParticleNetwork({
       cancelAnimationFrame(raf);
     };
 
-    const onMove = (e) => {
+    const setMouse = (x, y) => {
       const r = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - r.left;
-      mouse.y = e.clientY - r.top;
+      mouse.x = x - r.left;
+      mouse.y = y - r.top;
     };
+    const onMove = (e) => setMouse(e.clientX, e.clientY);
+    const onTouch = (e) => e.touches[0] && setMouse(e.touches[0].clientX, e.touches[0].clientY);
     const onLeave = () => { mouse.x = mouse.y = -9999; };
     const onVis = () => (document.hidden ? stop() : start());
 
     build();
-    if (reduceMotion) draw(); else start();
+    start();
 
     let t;
+    let lastW = parent.clientWidth;
     const ro = new ResizeObserver(() => {
+      // ignore mobile address-bar height jitter; rebuild only when width changes
+      if (parent.clientWidth === lastW) return;
+      lastW = parent.clientWidth;
       clearTimeout(t);
-      t = setTimeout(() => { build(); if (reduceMotion) draw(); }, 150);
+      t = setTimeout(build, 200);
     });
     ro.observe(parent);
 
@@ -146,6 +204,8 @@ export default function ParticleNetwork({
 
     parent.addEventListener("mousemove", onMove);
     parent.addEventListener("mouseleave", onLeave);
+    parent.addEventListener("touchmove", onTouch, { passive: true });
+    parent.addEventListener("touchend", onLeave);
     document.addEventListener("visibilitychange", onVis);
 
     return () => {
@@ -155,9 +215,11 @@ export default function ParticleNetwork({
       io.disconnect();
       parent.removeEventListener("mousemove", onMove);
       parent.removeEventListener("mouseleave", onLeave);
+      parent.removeEventListener("touchmove", onTouch);
+      parent.removeEventListener("touchend", onLeave);
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, [color, accent, linkDistance, density, maxDots, speed]);
+  }, [color, accent]);
 
   return (
     <canvas
