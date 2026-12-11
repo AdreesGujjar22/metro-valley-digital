@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import GmbProfile from "./Home/GmbProfile";
 import ScrollTop from "@/components/ScrollTop";
 import ContactFab from "@/components/ContactFab";
+import CustomCursor from "@/components/CustomCursor";
 import ColorLayout from "@/components/ColorLayout";
 import Preloader from "@/components/Preloader";
 import AnimationProvider from "@/components/AnimationProvider";
@@ -129,6 +130,7 @@ export default function RootLayout({ children }) {
               <Footer />
               <ScrollTop />
               <ContactFab />
+              <CustomCursor />
               <Script src="/js/bootstrap.min.js"></Script>
             </AnimationProvider>
           </ColorLayout>

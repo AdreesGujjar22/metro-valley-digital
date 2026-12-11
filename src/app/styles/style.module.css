@@ -4070,3 +4070,42 @@ section.hero-area {
   text-underline-offset: 5px;
   text-decoration-color: var(--primary-color);
 }
+
+/* Mobile hero: clear the overlay navbar and give heading / text / buttons even spacing.
+   Higher specificity + !important so it beats older rules and the inline styles. */
+@media (max-width: 991px) {
+  section.hero-area .hero-static-content {
+    align-items: flex-start !important;
+    padding-top: clamp(132px, 19vh, 165px) !important;
+    padding-bottom: 72px !important;
+  }
+  section.hero-area .hero-content {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  section.hero-area .hero-content h1 {
+    font-size: clamp(28px, 8.2vw, 44px) !important;
+    line-height: 1.2 !important;
+    margin: 0 0 16px !important;
+  }
+  section.hero-area .hero-content p {
+    font-size: clamp(14.5px, 4vw, 17px) !important;
+    line-height: 1.65 !important;
+    margin: 0 0 26px !important;
+  }
+  section.hero-area .hero-content .button {
+    gap: 14px 12px !important;
+    align-items: center !important;
+  }
+  section.hero-area .hero-content .button .video-main {
+    margin: 4px 0 0 !important;
+  }
+}
+@media (max-width: 400px) {
+  section.hero-area .hero-content .button .theme-btn,
+  section.hero-area .hero-content .button .btn-outline-light {
+    flex: 1 1 100%;
+    text-align: center;
+    justify-content: center;
+  }
+}
