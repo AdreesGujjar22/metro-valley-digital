@@ -1,0 +1,52 @@
+/*=====================================
+	Custom Cursor (brand colour comes from the colour picker)
+========================================*/
+.custom-cursor__ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 25px;
+  height: 25px;
+  border-radius: 100%;
+  border: 1px solid var(--primary-color);
+  background: transparent;
+  pointer-events: none;
+  z-index: 999991;
+  visibility: hidden;
+  will-change: transform;
+  transition: transform 200ms ease-out, background-color 200ms ease-out;
+}
+.custom-cursor__ring--hover {
+  background: rgba(var(--primary-color-rgb), 0.4);
+}
+.custom-cursor__dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 100%;
+  background: var(--primary-color);
+  opacity: 0.3;
+  pointer-events: none;
+  z-index: 999991;
+  visibility: hidden;
+  will-change: transform;
+  transition: width 0.3s, height 0.3s, opacity 0.3s;
+}
+.custom-cursor__dot--down {
+  width: 25px;
+  height: 25px;
+  opacity: 0.4;
+}
+@media (hover: none) {
+  .custom-cursor__ring,
+  .custom-cursor__dot {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .custom-cursor__ring {
+    transition-duration: 0.01s;
+  }
+}
